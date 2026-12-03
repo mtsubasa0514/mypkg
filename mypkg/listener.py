@@ -4,20 +4,17 @@
 
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Int16
+from person_msgs.msg import Person
 
-class Listener(Node):
-    def __init__(self):
-        super().__init__('listener')
-        self.create_subscription(Int16, 'countup', self.cb, 10)
 
-    def cb(self, msg):
-        self.get_logger().info(f'Listen: {msg.data}')
+def cb(msg):
+    global node
+    node.get_logger().info("Listen: %s" % msg)
+
 
 def main():
+    global node
     rclpy.init()
-    node = Listener()
+    node = Node("listener")
+    pub = node.create_subscription(Person, "person", cb, 10)
     rclpy.spin(node)
-
-if __name__ == '__main__':
-    main()

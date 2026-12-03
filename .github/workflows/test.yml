@@ -1,0 +1,14 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: ros:jazzy
+    steps:
+      - uses: actions/checkout@v4
+      - name: test
+        run: |
+          mkdir -p $GITHUB_WORKSPACE/ros2_ws/src/mypkg
+          mv $GITHUB_WORKSPACE/* $GITHUB_WORKSPACE/ros2_ws/src/mypkg/ 2>/dev/null || true
+          bash $GITHUB_WORKSPACE/ros2_ws/src/mypkg/test/test.bash $GITHUB_WORKSPACE
